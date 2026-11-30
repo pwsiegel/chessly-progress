@@ -20,7 +20,8 @@ const RESULT = { win: 'good', loss: 'bad', draw: 'dim' };
 
 function deviation(game) {
   const moves = `${game.depth} move${game.depth === 1 ? '' : 's'}`;
-  if (game.category === 'won') return `&#10003; in-book win (${moves})`;
+  const inBook = { won: '&#10003; in-book win', lost: 'in-book loss', drew: 'in-book draw' };
+  if (inBook[game.category]) return `${inBook[game.category]} (${moves})`;
   const who = { youDev: 'you', oppDev: 'opp' }[game.category];
   if (!who) return `none (${moves})`;
   return game.move ? `${who} (move ${game.move})` : who;
