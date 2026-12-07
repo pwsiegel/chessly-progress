@@ -4,6 +4,10 @@
  * A build is "local" exactly when it shipped the course bundle. A public build
  * has no courses.json, so the fetch 404s and every training route stays hidden.
  * Mode is therefore a property of the data, never a flag someone can flip.
+ *
+ * Stats bundles come from Firestore when the build names a project
+ * (`firestore.json`, public build), so a sync is live without a redeploy;
+ * otherwise from the build's own files (local build).
  */
 
 import { speedFilter } from './prefs.js';
@@ -18,14 +22,30 @@ export const state = {
   local: false,
 };
 
+let firestoreProject = null;
+
 async function getJSON(path) {
   const resp = await fetch(path, { cache: 'no-cache' });
   if (!resp.ok) throw new Error(`${path}: ${resp.status}`);
   return resp.json();
 }
 
+/** A stats bundle by its build path, e.g. `public.json`. */
+async function getStats(name) {
+  if (!firestoreProject) return getJSON(`${DATA}/${name}`);
+  const doc = name.replace(/\.json$/, '').replaceAll('/', '--');
+  const { fields } = await getJSON('https://firestore.googleapis.com/v1/projects/' +
+    `${firestoreProject}/databases/(default)/documents/stats/${doc}`);
+  return JSON.parse(fields.json.stringValue);
+}
+
 export async function boot() {
-  state.meta = await getJSON(`${DATA}/public.json`);
+  try {
+    firestoreProject = (await getJSON(`${DATA}/firestore.json`)).projectId;
+  } catch {
+    firestoreProject = null;
+  }
+  state.meta = await getStats('public.json');
   try {
     state.courses = await getJSON(`${DATA}/courses.json`);
     state.local = true;
@@ -41,7 +61,7 @@ export async function boot() {
 export async function selectAccount(key) {
   const entry = state.meta.accounts.find((a) => a.key === key);
   if (!entry) throw new Error(`unknown account ${key}`);
-  state.account = await getJSON(`${DATA}/${entry.file}`);
+  state.account = await getStats(entry.file);
   state.accountKey = key;
 }
 
