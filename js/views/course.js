@@ -1,5 +1,5 @@
 /** One course: progress, chapter breakdown, and the games or deviations behind it. */
-import { state, courseBySlug, progressFor, gamesAt, view } from '../data.js';
+import { state, courseBySlug, progressFor, gamesAt, view, chapterLabel } from '../data.js';
 import { esc, metric, checks, gameCount, categoryStats, listToggle, el } from '../ui.js';
 import { modeList, PAGE } from './games.js';
 
@@ -36,7 +36,7 @@ export function render({ slug }) {
     if (!stats) continue;
     const block = el(`<div class="chapter">
       <div class="row">
-        <h3>Ch ${chapter.num} &middot; ${esc(chapter.name)} ${gameCount(stats.games)}</h3>
+        <h3>${esc(chapterLabel(chapter.num, chapter.name))} ${gameCount(stats.games)}</h3>
         <span class="count">${stats.won} / ${state.meta.settings.chapterTarget}</span>
         ${stats.complete ? '<span class="check">&#10003;</span>' : ''}
       </div>

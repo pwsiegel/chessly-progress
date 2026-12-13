@@ -25,7 +25,7 @@ export function deviationTable(rows, { showCourse = false, showStudy = false } =
       <td class="dim">${esc(row.date || '—')}</td>
       ${showCourse ? `<td>${esc(course ? course.name : '?')}</td>` : ''}
       ${showStudy ? `<td class="dim">${row.studies.length
-        ? row.studies.map((s) => `St ${s}`).join(', ') : '—'}</td>` : ''}
+        ? row.studies.map(([ch, st]) => `Ch ${ch} · St ${st}`).join(', ') : '—'}</td>` : ''}
       <td>move ${row.move}</td>
       <td class="bad">${esc(row.san || '?')}</td>
       <td class="good">${esc(row.taught.join('/') || '?')}</td>

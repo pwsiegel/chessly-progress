@@ -3,7 +3,7 @@
  * decide what is worth drilling — how often I actually face it, and how well I
  * know it — and the controls to turn a selection into a drill shuffle.
  */
-import { courseBySlug, variationsFor, linesFor } from '../data.js';
+import { courseBySlug, variationsFor, linesFor, chapterLabel } from '../data.js';
 import { esc, reachText, accuracyText, moveCount, el } from '../ui.js';
 import { listShuffles, accuracy } from '../store.js';
 import { createShuffle } from './shuffles.js';
@@ -54,7 +54,7 @@ export async function render({ slug }) {
       <label>chapter
         <select id="chapter">
           <option value="all">all</option>
-          ${lines.chapters.map((c) => `<option value="${c.num}">Ch ${c.num} · ${esc(c.name)}</option>`).join('')}
+          ${lines.chapters.map((c) => `<option value="${c.num}">${esc(chapterLabel(c.num, c.name))}</option>`).join('')}
         </select>
       </label>
       <label>accuracy over
@@ -160,9 +160,9 @@ export async function render({ slug }) {
   node.querySelector('#common').addEventListener('click', () => pickTop('p', 15, false));
 
   drillButton.addEventListener('click', async () => {
-    const chapterLabel = chapterFilter === 'all' ? 'all chapters' : `Ch ${chapterFilter}`;
+    const scope = chapterFilter === 'all' ? 'all chapters' : `Ch ${chapterFilter}`;
     const shuffle = await createShuffle({
-      name: `${course.name} — ${chapterLabel} (${selected.size})`,
+      name: `${course.name} — ${scope} (${selected.size})`,
       courseId: course.id,
       variationIds: [...selected],
     });

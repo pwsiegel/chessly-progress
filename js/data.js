@@ -105,4 +105,7 @@ export function variationById(courseId, variationId) {
 /** Games referenced by an index list in the account bundle. */
 export const gamesAt = (indices) => (indices || []).map((i) => state.account.games[i]);
 
+/** "Ch 9 · The English Opening", without the "Chapter 9:" prefix course names repeat. */
+export const chapterLabel = (num, name) => `Ch ${num} · ${name.replace(/^Chapter \d+:\s*/, '')}`;
+
 export const label = (v) => `Ch ${v.ch} · St ${v.st} · #${v.i}`;
