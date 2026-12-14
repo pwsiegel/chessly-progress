@@ -50,6 +50,10 @@ nav select { font:inherit; font-size:.85rem; color:var(--ink); background:var(--
 .columns { display:flex; gap:40px; align-items:flex-start; margin-top:32px; }
 .column { flex:1; min-width:0; }
 .column h2 { margin-top:0; }
+.course-section { margin-top:40px; }
+.course-section .columns { margin-top:16px; }
+.section-head { font-size:1.15rem; font-weight:600; text-transform:none; letter-spacing:0;
+  color:var(--ink); margin:0; padding-bottom:8px; border-bottom:2px solid var(--line); }
 @media (max-width:900px) { .columns { display:block; margin-top:0; }
   .column h2 { margin-top:32px; } }
 
@@ -200,9 +204,6 @@ tr.qualifying td:first-child { box-shadow:inset 3px 0 0 var(--fill); }
 .card { border:1px solid var(--line); border-radius:8px; padding:14px 16px;
   margin-bottom:12px; background:var(--raise); }
 .card .row { align-items:center; }
-.divider { display:flex; align-items:center; gap:12px; margin:28px 0 14px;
-  color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; }
-.divider::before, .divider::after { content:""; flex:1; border-top:1px dashed var(--line); }
 .empty { color:var(--muted); font-size:.9rem; padding:24px 0; }
 
 .segmented { display:inline-flex; margin:14px 0; padding:2px; gap:2px;
@@ -223,3 +224,54 @@ footer.credit { width:75%; max-width:1200px; margin:48px auto 0; padding-top:12p
   border-top:1px solid var(--line); font-size:.72rem; }
 @media (max-width:900px) { footer.credit { width:auto; } }
 footer.credit a { color:inherit; }
+
+/* Variations browser */
+.varchapter { margin-top:40px; }
+.varchapter > summary { cursor:pointer; list-style:none; display:flex; gap:8px; align-items:baseline; }
+.varchapter > summary::-webkit-details-marker { display:none; }
+.varchapter > summary::before { content:'\25BE'; color:var(--muted); width:1em; }
+.varchapter:not([open]) > summary::before { content:'\25B8'; }
+.varchapter-head { font-size:1.15rem; font-weight:600; text-transform:none; letter-spacing:0;
+  color:var(--ink); margin:0 0 4px; padding-bottom:8px; border-bottom:2px solid var(--line); }
+.browse { list-style:none; padding:0; margin:0 0 24px; }
+.browse li { display:flex; justify-content:space-between; gap:16px; padding:8px 0;
+  border-bottom:1px solid var(--line); }
+.varlines { list-style:none; padding:0; margin:0 0 24px; }
+.varlines li { display:flex; gap:14px; padding:5px 0; border-bottom:1px solid var(--line); }
+.varlines li > a { min-width:2.5em; }
+.varline { font-size:.9rem; }
+.varline .no { color:var(--muted); }
+.varline .unique { font-weight:700; color:var(--fill); }
+.varboards { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
+  gap:16px; margin:0 0 24px; }
+.varboard { display:flex; flex-direction:column; gap:4px; color:inherit; text-decoration:none; }
+.varboard .board { width:100%; }
+.varboard .board .coord { display:none; }
+
+/* Course explorer */
+.explore-board { position:relative; width:min(480px, 92vw); }
+.explore-board .arrows svg { position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:5; }
+.explore-board line { stroke:#2f7fd1; stroke-width:.16; stroke-linecap:round; }
+.explore-board marker path { fill:#2f7fd1; }
+.explore-board circle { fill:#2f7fd1; stroke:#fff; stroke-width:.03; }
+.explore-board text { fill:#fff; font-size:.28px; font-weight:700; text-anchor:middle;
+  dominant-baseline:central; }
+.nextmoves { margin:0 0 24px; padding-left:1.6em; }
+.nextmoves li { padding:3px 0; }
+.nextmoves button { font:inherit; font-weight:600; background:none; border:none; padding:0 6px 0 0;
+  color:var(--ink); cursor:pointer; }
+.nextmoves button:hover { color:var(--fill); }
+#through .item { display:flex; flex-direction:column; gap:3px; color:inherit; text-decoration:none; }
+#through .varline .done { color:var(--muted); }
+.course-head h1 { margin-bottom:2px; }
+.course-head .ngames { font-size:1rem; margin:0 0 16px; }
+.course-head + .toolbar { margin-top:20px; }
+.explore-door { display:inline-flex; flex-direction:column; align-items:flex-start; gap:6px;
+  color:var(--muted); font-size:.8rem; text-decoration:none; }
+.explore-door .explore-board, .explore-door .board { width:120px; }
+.explore-door .board { border-radius:3px; overflow:hidden; outline:1px solid var(--line);
+  transition:outline-color .15s; }
+.explore-door .board .coord { display:none; }
+.explore-door:hover { color:var(--fill); }
+.explore-door:hover .board, .explore-door:focus-visible .board { outline:2px solid var(--fill); }

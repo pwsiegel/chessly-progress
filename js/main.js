@@ -9,6 +9,8 @@ import * as deviations from './views/deviations.js';
 import * as games from './views/games.js';
 import * as game from './views/game.js';
 import * as variations from './views/variations.js';
+import * as browse from './views/browse.js';
+import * as explore from './views/explore.js';
 import * as review from './views/review.js';
 import * as drill from './views/drill.js';
 import * as shuffles from './views/shuffles.js';
@@ -26,6 +28,9 @@ const ROUTES = [
   [/^\/course\/([^/]+)\/variations$/, (slug) => variations.render({ slug }), true],
   [/^\/course\/([^/]+)\/review\/([^/]+)$/,
     (slug, variationId) => review.render({ slug, variationId }), true],
+  [/^\/variations$/, () => browse.renderCourses(), true],
+  [/^\/variations\/([^/]+)$/, (slug) => browse.renderCourse({ slug }), true],
+  [/^\/variations\/([^/]+)\/explore$/, (slug) => explore.render({ slug }), true],
   [/^\/shuffles$/, () => shuffles.render(), true],
   [/^\/drill\/([^/]+)$/, (shuffleId) => drill.render({ shuffleId }), true],
 ];
@@ -47,9 +52,9 @@ function renderNav() {
   const accounts = state.meta.accounts;
   nav.hidden = false;
   nav.innerHTML = `
-    <a href="#/">Courses</a>
+    <a href="#/">Progress</a>
     <a href="#/games">Games</a>
-    ${state.local ? '<a href="#/shuffles">Drills</a>' : ''}
+    ${state.local ? '<a href="#/variations">Courses</a><a href="#/shuffles">Drills</a>' : ''}
     <span class="spacer"></span>
     <span id="speed"></span>
     ${accounts.length > 1 ? `<select id="account">${accounts.map((a) =>

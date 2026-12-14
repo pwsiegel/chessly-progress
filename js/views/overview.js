@@ -1,6 +1,6 @@
 /** Course cards — the page the public site opens on. */
 import { state, courseList, progressFor, view } from '../data.js';
-import { esc, metric, checks, gameCount, categoryStats, el } from '../ui.js';
+import { esc, metric, checks, gameCount, categoryStats, courseSections, el } from '../ui.js';
 
 function card(course) {
   const p = progressFor(course.id);
@@ -26,14 +26,6 @@ function cards(courses) {
   }).map(card).join('');
 }
 
-/** Chessly courses first; my own custom courses below a divider. */
-function section(title, courses) {
-  if (!courses.length) return '';
-  const custom = courses.filter((c) => c.custom);
-  return `<h2>${title}</h2>${cards(courses.filter((c) => !c.custom))}` +
-    (custom.length ? `<div class="divider"><span>custom courses</span></div>${cards(custom)}` : '');
-}
-
 export function render() {
   const { summary } = view();
   const courses = courseList();
@@ -48,10 +40,7 @@ export function render() {
       <div>${summary.stretchMet}/${summary.totalCourses}<span>stretch goal</span></div>
       <div>${summary.gamesAnalyzed}<span>games analyzed</span></div>
     </div>
-    <div class="columns">
-      <div class="column">${section('White', courses.filter((c) => c.color === 'W'))}</div>
-      <div class="column">${section('Black', courses.filter((c) => c.color === 'B'))}</div>
-    </div>
+    ${courseSections(courses, cards)}
     <footer>Account: ${esc(state.meta.accounts.find((a) => a.key === state.accountKey).label)}
       &middot; updated ${esc(state.meta.generated)}
       &middot; games open from your side, colored by result.</footer>

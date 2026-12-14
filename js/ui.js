@@ -157,6 +157,22 @@ export function paginated(rows, size, render) {
   return node;
 }
 
+/**
+ * Courses in a "Chessly courses" section and a "Custom courses" section, each
+ * split into White and Black columns; `render` turns a list of courses into HTML.
+ */
+export function courseSections(courses, render) {
+  const section = (title, list) => {
+    if (!list.length) return '';
+    const column = (color, name) =>
+      `<div class="column"><h2>${name}</h2>${render(list.filter((c) => c.color === color))}</div>`;
+    return `<section class="course-section"><h2 class="section-head">${title}</h2>
+      <div class="columns">${column('W', 'White')}${column('B', 'Black')}</div></section>`;
+  };
+  return section('Chessly courses', courses.filter((c) => !c.custom)) +
+    section('Custom courses', courses.filter((c) => c.custom));
+}
+
 export function el(html) {
   const t = document.createElement('template');
   t.innerHTML = html.trim();
