@@ -67,8 +67,13 @@ export async function selectAccount(key) {
 
 export const courseList = () => state.meta.courses;
 
+/** A course by slug: tracked ones from the stats, then (local build) any captured course. */
 export const courseBySlug = (slug) =>
-  state.meta.courses.find((c) => c.slug === slug) || null;
+  state.meta.courses.find((c) => c.slug === slug)
+  || lineCourses().find((c) => c.slug === slug) || null;
+
+/** Every course with lines in this build, tracked or not; empty in a public build. */
+export const lineCourses = () => (state.courses ? Object.values(state.courses.courses) : []);
 
 export const courseById = (id) =>
   state.meta.courses.find((c) => c.id === id) || null;

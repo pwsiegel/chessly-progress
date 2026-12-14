@@ -6,7 +6,7 @@
  * other variation in its chapter, so a chapter reads as a list of branch points
  * rather than a wall of shared moves. The notation/board toggle is remembered.
  */
-import { courseList, courseBySlug, linesFor, variationsFor, chapterLabel } from '../data.js';
+import { lineCourses, courseBySlug, linesFor, variationsFor, chapterLabel } from '../data.js';
 import { esc, el, courseSections } from '../ui.js';
 import { Board } from '../board.js';
 import { replay } from '../lines.js';
@@ -57,7 +57,7 @@ const courseLink = (c) => {
 };
 
 export function renderCourses() {
-  const courses = courseList().filter((c) => linesFor(c.id));
+  const courses = lineCourses().sort((a, b) => a.name.localeCompare(b.name));
   const items = (list) => (list.length
     ? `<ul class="browse">${list.map(courseLink).join('')}</ul>` : '');
   return el(`<div>
